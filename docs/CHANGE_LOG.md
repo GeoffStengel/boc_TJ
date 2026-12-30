@@ -5,6 +5,24 @@ Brief history of meaningful project updates.
 
 **Repository:** https://github.com/GeoffStengel/boc_TJ
 
+## [Unreleased]
+
+### Classic and Immersive views
+
+- Enabled four-second autoplay in Immersive and connected it to the existing motion controls.
+- Made the mode switch and bottle rotation controls icon-only with accessible names and 44 px touch targets.
+- Fixed the bottle model and rotation label falling behind the selected edition after WebGL recovery.
+- Kept Classic as the landing view and added a reversible Immersive switch, with interactive Three.js bottle models, GSAP motion and still artwork when WebGL 2 is unavailable.
+- Set the initial ingredient filter to Proprietary Blend. All remains available for browsing the complete list.
+- Hosted Space Grotesk and Anton locally and restored the client README from revision `99c646a`.
+
+### Mobile navigation and product site cleanup
+
+- Removed the six fitness and nutrition tools from the public pages, metadata, scripts, and styles. Preserved the source reference in the project structure notes and left previously saved browser data untouched.
+- Grouped footer links by purpose, gave phone filters shorter labels and larger touch targets, and stabilized the slideshow controls.
+- Matched the selected filter to the displayed ingredient group.
+- Added resource and referrer policies, HTTPS review link validation, and local regression tests.
+
 ## [Unreleased] — 2026-11-20
 
 ### Wide product artwork and compact ingredient cards

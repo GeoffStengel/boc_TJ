@@ -10,13 +10,20 @@ boc_TJ/
 │
 ├── index.html                 # Main website
 ├── *_policy.html              # Privacy, shipping, and return policy drafts
-├── test/index.html            # Archived preview and link to the main site
+├── test/
+│   ├── index.html             # Archived preview and link to the main site
+│   └── site.test.cjs          # Local Node.js regression tests
 │
 ├── css/
-│   └── style.css             # Styling and responsive layouts
+│   ├── style.css             # Classic and shared layouts
+│   └── immersive.css         # Experience switch and alternate layout
 │
 ├── js/
-│   └── script.js             # Website functionality and tools
+│   ├── script.js             # Shared functionality, mode switch and product data
+│   ├── immersive.js          # Scene lifecycle, GSAP, pointer and scroll behavior
+│   └── bottle.js             # Bottle surfaces, lighting and particle effects
+│
+├── vendor/                   # Pinned browser libraries, fonts and licenses
 │
 ├── images/                   # Product and brand artwork
 │   ├── 007-NRG-single-bottle-600x900.png
@@ -43,7 +50,7 @@ boc_TJ/
 
 - **Root:** Website entry point and deployment files.
 - **css/:** Global styles, components, and responsive design.
-- **js/:** Product data, interactions, calculators, and tools.
+- **js/:** Product data, interactions, label viewer, and ingredient search.
 - **images/:** Product photography and branding.
 - **docs/:** Project documentation for developers and AI agents.
 

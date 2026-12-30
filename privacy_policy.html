@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#120c11">
   <meta name="robots" content="noindex">
@@ -11,9 +14,6 @@
   <!-- === SITE ASSETS START === -->
   <link rel="icon" type="image/svg+xml" href="images/007-nrg-favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="images/007-nrg-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Inter:wght@400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <!-- === SITE ASSETS END === -->
 </head>
@@ -70,10 +70,10 @@
 
       <h2>2. Data saved in your browser</h2>
       <p>
-        The meal planner and food tracker use your browser's local storage
-        to save your last meal plan, food log, and the tracker's net-carb goal.
-        These tools do not send those entries to a server. Clearing this
-        website's data in your browser removes the saved entries.
+        Earlier versions of this site saved meal plans, food logs, and
+        nutrition goals in your browser. This version does not read or
+        update those entries. You can remove them by clearing this site's
+        data in your browser.
       </p>
 
       <h2>3. How we use information</h2>
@@ -102,7 +102,7 @@
         information to serve pages. The site has no analytics integration.
       </p>
       <p>
-        Pages request fonts from Google Fonts. If Google Reviews links are
+        Fonts are served with this site. If Google Reviews links are
         enabled, following them takes you to Google. External services
         handle information under their own privacy policies.
       </p>

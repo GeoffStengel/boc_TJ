@@ -1,0 +1,399 @@
+/* === EXPERIENCE SWITCH START === */
+@font-face {
+  font-family:Anton;
+  src:url("../vendor/anton.woff2") format("woff2");
+  font-display:swap;
+}
+.mode-switch,.spin-bottle {
+  display:inline-grid;
+  place-items:center;
+  flex:none;
+  width:44px;
+  height:44px;
+  padding:0;
+}
+.mode-switch {
+  border:1px solid var(--gold);
+  border-radius:8px;
+  color:var(--background);
+  background:var(--gold);
+}
+.mode-switch:hover { background:var(--gold-light); }
+.orbit,.ingredient-meter { display:none; }
+@media (max-width:1050px) {
+  .navigation { gap:10px; }
+  .header-actions { gap:7px; }
+}
+@media (max-width:360px) {
+  .brand { font-size:1rem; }
+  .header-actions { gap:5px; }
+}
+/* === EXPERIENCE SWITCH END === */
+
+/* === IMMERSIVE TYPE AND COLOR START === */
+.immersive {
+  --signal:255 52 49;
+  --background:#09090d;
+  --surface:#16161e;
+  --surface-raised:#20202a;
+  --surface-deep:#0e0e14;
+  --ivory:#faf9f6;
+  --muted:#c2c2cb;
+  --muted-dark:#aaaaba;
+  --border:#ffffff30;
+  --gold:rgb(255 103 94);
+  --gold-light:#ffb9b5;
+  --display-font:Anton,Impact,sans-serif;
+  --container-width:1320px;
+}
+.immersive[data-edition="Grape"] {
+  --signal:186 78 255;
+  --gold:#d199ff;
+  --gold-light:#ecd5ff;
+}
+.immersive[data-edition="Blue Raspberry"] {
+  --signal:0 172 255;
+  --gold:#52d9ff;
+  --gold-light:#b1ecff;
+}
+.immersive[data-edition="Signature Splash"] {
+  --signal:255 83 35;
+  --gold:#ff956e;
+  --gold-light:#ffd3bc;
+}
+.immersive .container { width:min(var(--container-width),88%); }
+.immersive :where(h1,h2,.brand):not(.eyebrow) {
+  font-weight:400;
+  letter-spacing:0;
+  line-height:1.04;
+}
+.immersive .brand {
+  font-size:1.8rem;
+  transform:skewX(-9deg);
+}
+.immersive .site-header { background:#09090df5; }
+.immersive .mode-switch { background:transparent; color:var(--ivory); border-color:var(--border); }
+.immersive .mode-switch:hover { border-color:var(--gold); }
+.immersive .mode-switch svg { color:var(--gold); }
+.immersive :is(.button,.mode-switch,.cart-trigger,.shop-tab,.ingredient-filter) {
+  border-radius:3px;
+}
+.immersive .button-primary {
+  background:var(--gold);
+  border-color:transparent;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);
+  color:#09090d;
+}
+.immersive .button-primary:focus-visible { box-shadow:inset 0 0 0 4px white; }
+.immersive .button-primary:hover { background:var(--ivory); }
+.immersive .button-secondary { color:var(--ivory); border-color:#ffffff61; }
+.immersive .button-secondary:hover { color:#09090d; }
+.immersive :is(.hero-edition,.eyebrow):not(.ingredient-card .eyebrow) {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  letter-spacing:.18em;
+}
+.immersive :is(.hero-edition,.eyebrow):not(.ingredient-card .eyebrow)::before {
+  content:"";
+  width:22px;
+  height:12px;
+  transform:skew(-24deg);
+  background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px);
+}
+/* === IMMERSIVE TYPE AND COLOR END === */
+
+/* === ORBITAL SHOWCASE START === */
+.immersive .hero {
+  background:
+    radial-gradient(ellipse at 73% 50%,rgb(var(--signal) / .26),transparent 46%),
+    radial-gradient(ellipse at 0 100%,#27262f50,transparent 53%),
+    #08080c;
+  border-bottom:1px solid var(--border);
+}
+.immersive .hero-grain {
+  background:radial-gradient(circle,#fff6 .7px,transparent 1px) 0 0/18px 18px;
+  mask-image:linear-gradient(105deg,#0003,#0000 30%,black);
+  opacity:.28;
+}
+.immersive.in-motion .hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  background:linear-gradient(110deg,transparent 22%,rgb(var(--signal) / .7) 45%,#fff5 47%,transparent 55%);
+  animation:stage-sweep .8s var(--ease-out) both;
+}
+@keyframes stage-sweep {
+  from { transform:translateX(-100%); }
+  to { transform:translateX(100%); }
+}
+.immersive .hero-glow {
+  background:
+    linear-gradient(115deg,transparent 47%,rgb(var(--signal) / .075) 47.05%,transparent 53%),
+    linear-gradient(115deg,transparent 84%,rgb(var(--signal) / .07) 84.05%,transparent 91%);
+}
+.immersive .hero-layout {
+  min-height:clamp(630px,calc(100svh - var(--header-height)),1000px);
+  grid-template-columns:45% 55%;
+  gap:0;
+  padding-block:32px;
+}
+.immersive .hero-edition { font-size:.83rem; margin:0 0 22px 4px; }
+.immersive .hero-edition::after {
+  content:"";
+  width:74px;
+  height:1px;
+  background:currentColor;
+  opacity:.65;
+}
+.immersive .hero h1 {
+  font-size:clamp(5rem,min(9.25vw,14.2svh),10rem);
+  line-height:1.01;
+  min-height:3.03em;
+  margin:0 0 24px;
+  transform:skewX(-8deg);
+  transform-origin:bottom left;
+  letter-spacing:-.016em;
+  text-wrap:balance;
+  max-width:3.65em;
+  overflow-wrap:normal;
+}
+.immersive .hero h1 em {
+  display:block;
+  background:linear-gradient(160deg,var(--gold-light),rgb(var(--signal)) 62%);
+  background-clip:text;
+  color:transparent;
+  width:max-content;
+  padding-right:.1em;
+}
+.immersive .hero-description { min-height:3.3em; font-size:1.05rem; max-width:36ch; }
+.immersive .hero-actions { margin-top:26px; }
+.immersive .hero-actions .button { min-height:52px; padding-inline:25px; font-size:.82rem; }
+.immersive .hero-controls { gap:10px; margin-top:30px; }
+.immersive .slide-arrow { background:#15151ba1; border-color:#ffffff40; }
+.immersive .slide-arrow:hover { border-color:var(--gold); }
+.immersive .slide-indicators button::before { width:25px; height:3px; border-radius:0; background:#ffffff40; }
+.immersive .slide-indicators button.active::before { background:var(--gold); box-shadow:0 0 10px rgb(var(--signal) / .7); }
+.immersive .hero-product {
+  height:clamp(540px,min(55vw,82svh),850px);
+  min-height:0;
+  isolation:isolate;
+}
+.immersive :is(.product-ring,.product-halo) { display:none; }
+.immersive .hero-product-link { height:76%; transform:rotate(10deg); }
+.immersive .hero-product-link img { max-height:100%; max-width:100%; }
+.immersive .orbit {
+  display:block;
+  position:absolute;
+  width:min(99%,78svh);
+  aspect-ratio:1;
+  border:1px solid rgb(var(--signal) / .36);
+  border-radius:50%;
+  transform:translateY(-3%);
+  pointer-events:none;
+  background:radial-gradient(circle,rgb(var(--signal) / .48),transparent 70%);
+}
+.orbit::before,.orbit::after,.orbit-dial,.orbit-core {
+  position:absolute;
+  border-radius:50%;
+  content:"";
+}
+.orbit::before {
+  inset:7%;
+  border:1px solid rgb(var(--signal) / .5);
+  box-shadow:inset 0 0 60px rgb(var(--signal) / .2),0 0 30px rgb(var(--signal) / .12);
+}
+.orbit::after {
+  inset:6.85%;
+  background:conic-gradient(transparent 8%,white 18%,transparent 25% 52%,var(--gold) 65%,transparent 80%);
+  mask-image:radial-gradient(closest-side,transparent calc(100% - 3px),black calc(100% - 2px));
+}
+.orbit-dial {
+  inset:1.5%;
+  background:repeating-conic-gradient(from 30deg,#ffffff70 0deg .24deg,transparent .24deg 3deg);
+  mask-image:radial-gradient(closest-side,transparent 96%,black 96%);
+}
+.orbit-core {
+  inset:15%;
+  background:repeating-linear-gradient(-55deg,rgb(var(--signal) / .3) 0 1px,transparent 1px 7px);
+  box-shadow:0 0 45px rgb(var(--signal) / .2);
+}
+.immersive.in-motion .orbit::after { animation:orbit-spin 18s linear infinite; }
+.immersive.in-motion .orbit-dial { animation:orbit-spin 55s linear infinite reverse; }
+@keyframes orbit-spin { to { transform:rotate(360deg); } }
+.bottle-stage { position:absolute; inset:0; }
+.bottle-stage:not([hidden]) + .hero-product-link { display:none; }
+#bottleCanvas {
+  position:absolute;
+  width:126%;
+  height:100%;
+  left:-13%;
+  touch-action:pan-y;
+  cursor:grab;
+}
+#bottleCanvas:active { cursor:grabbing; }
+.spin-bottle {
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  background:#09090db8;
+  border:1px solid #ffffff38;
+  color:var(--gold);
+  border-radius:50%;
+}
+.spin-bottle:hover { border-color:var(--gold); }
+/* === ORBITAL SHOWCASE END === */
+
+/* === IMMERSIVE SECTIONS START === */
+.immersive .section { padding-block:clamp(64px,8vw,136px); }
+.immersive .section h2,.immersive .closing-content h2 { font-size:clamp(3rem,6.5vw,6.8rem); }
+.immersive .brand-intro {
+  background:linear-gradient(105deg,#13131a 30%,#0d0d12);
+  overflow:hidden;
+}
+.immersive .intro-layout { grid-template-columns:2fr 3fr; }
+.immersive .intro-feature-image {
+  order:1;
+  border:none;
+  border-radius:0;
+  clip-path:polygon(11% 0,100% 0,100% 100%,0 100%);
+}
+.immersive .intro-feature-copy h2 { font-size:clamp(3rem,5vw,5.75rem); }
+.immersive .shop-section .section-heading { max-width:none; }
+.immersive .product-card {
+  border-radius:4px;
+  overflow:hidden;
+  background:linear-gradient(150deg,#25252e,#101016);
+  box-shadow:none;
+}
+.immersive .product-grid { perspective:1100px; }
+.immersive.in-motion .product-card { transition:border-color .25s; }
+.immersive.in-motion .product-card:hover { transform:none; }
+.immersive .product-image-wrap {
+  background:radial-gradient(ellipse at 50% 65%,rgb(var(--signal) / .28),transparent 70%);
+}
+.immersive .product-card:hover { border-color:var(--gold); }
+.immersive .product-details h3 { font-size:clamp(1.15rem,1.8vw,1.65rem); }
+.immersive .label-section { background:radial-gradient(ellipse at left,rgb(var(--signal) / .14),transparent 62%); }
+.immersive .label-section h2 { margin-bottom:24px; }
+.immersive .label-preview {
+  grid-area:1/1;
+  background:#ffffff08;
+  border-radius:4px;
+}
+.immersive .information-panel { background:#ffffff08; }
+.immersive .ingredients-section .container {
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  align-items:start;
+  gap:22px 5%;
+}
+.immersive .ingredients-section .section-heading { grid-column:1/-1; max-width:none; }
+.immersive .ingredient-label-summary { grid-area:2/1/4/2; margin:0; }
+.immersive .ingredient-label-groups { grid-template-columns:1fr; }
+.immersive .ingredient-controls { margin:0; }
+.immersive .ingredient-meter {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  order:1;
+  font-size:.78rem;
+  color:var(--muted);
+  line-height:1.4;
+}
+#ingredientGauge {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+  width:64px;
+  aspect-ratio:1;
+  font:400 1.5rem var(--display-font);
+  color:var(--ivory);
+}
+#ingredientGauge::before {
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  content:"";
+  background:conic-gradient(var(--gold) calc(var(--matched) * 1turn),#ffffff26 0);
+  mask-image:radial-gradient(closest-side,transparent 83%,black 84%),
+    repeating-conic-gradient(black 0 14deg,transparent 14deg 18deg);
+  mask-composite:intersect;
+}
+.immersive .ingredient-search { max-width:none; }
+.immersive .ingredient-filters { order:2; width:100%; }
+.immersive .ingredient-grid { grid-column:2; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.immersive .ingredients-section .information-panel { grid-column:1/-1; }
+.immersive .closing-section {
+  background:radial-gradient(ellipse at bottom,rgb(var(--signal) / .22),transparent 70%);
+}
+.immersive .site-footer { background:#07070a; }
+.immersive .reveal.visible { animation:none; }
+/* === IMMERSIVE SECTIONS END === */
+
+/* === RESPONSIVE EXPERIENCE START === */
+@media (max-width:1050px) {
+  .immersive .container { width:92%; }
+  .immersive .hero-actions .button { padding-inline:14px; }
+  .immersive .ingredients-section .container { display:block; }
+  .immersive .ingredient-label-summary,.immersive .ingredient-controls { margin-bottom:24px; }
+  .immersive .ingredient-label-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:850px) {
+  .immersive .hero h1 { font-size:9.5vw; }
+  .immersive .hero-edition::after { width:30px; }
+  .immersive .hero-actions .button { padding-inline:9px; font-size:.72rem; }
+  .immersive .hero-content { min-width:0; }
+  .immersive .hero-controls { gap:4px; }
+  .immersive .slide-indicators button { width:26px; }
+  .immersive .slide-indicators button::before { width:21px; }
+  .immersive .product-details h3 { font-size:1.05rem; }
+}
+@media (max-width:640px) {
+  .immersive .container { width:calc(100% - 30px); }
+  .immersive .brand { font-size:1.3rem; }
+  .immersive .hero-layout {
+    min-height:0;
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+    padding-block:10px 28px;
+  }
+  .immersive .hero-product { padding:0; height:clamp(290px,45svh,480px); }
+  .immersive .orbit { width:min(92%,40svh); }
+  .immersive .hero-edition { justify-content:center; margin:0 0 9px; font-size:.72rem; }
+  .immersive .hero-edition::after { width:22px; }
+  .immersive .hero h1 {
+    min-height:2.12em;
+    max-width:none;
+    margin:0 auto 12px;
+    font-size:12.3vw;
+    line-height:1.06;
+    transform-origin:center;
+    text-wrap:wrap;
+  }
+  .immersive .hero h1 em { margin:auto; }
+  .immersive .hero-description { font-size:.95rem; text-wrap:balance; }
+  .immersive .hero-actions { margin-top:14px; }
+  .immersive .hero-actions .button { padding-inline:5px; min-height:48px; }
+  .immersive .hero-controls { gap:8px; margin-top:14px; }
+  .immersive .section { padding-block:54px; }
+  .immersive .section h2,.immersive .closing-content h2 { font-size:clamp(2.6rem,11vw,4rem); }
+  .immersive .intro-layout,.immersive .ingredient-grid,.immersive .ingredient-label-groups {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .immersive .intro-feature-image { clip-path:none; }
+  .immersive .label-preview { grid-area:auto; }
+  .immersive .ingredient-controls { align-items:flex-end; gap:14px 10px; }
+  .immersive .ingredient-search { flex-basis:160px; }
+  .immersive .ingredient-meter { gap:6px; font-size:.72rem; }
+  #ingredientGauge { width:50px; font-size:1.1rem; }
+}
+@media (max-width:360px) {
+  .immersive .container { width:calc(100% - 24px); }
+  .immersive .brand { font-size:1.16rem; }
+}
+/* === RESPONSIVE EXPERIENCE END === */
